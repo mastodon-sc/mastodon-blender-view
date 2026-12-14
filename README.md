@@ -89,11 +89,21 @@ Now the active time points and the active spot are synchronized between Blender 
 
 `Window > Blender Views > New Blender View (Advanced Visuals)` and `Export CSV for Blender` export the shape of the
 spots (their covariance matrix, CSV columns `cxx, cxy, cxz, cyy, cyz, czz`). With Blender 4.1 or newer, the spots are
-then shown as oriented ellipsoids instead of spheres. To switch back to spheres, uncheck `Show ellipsoids` in Blender's
-Modifier Properties. CSV files without these columns, older Blender versions and the "Linked to Mastodon" view still
-show spheres.
+then shown as oriented ellipsoids instead of spheres. CSV files without these columns, older Blender versions and the
+"Linked to Mastodon" view still show spheres.
 
 ![Spots shown as bounding spheres (left) and as Mastodon ellipsoids (right)](doc/ellipsoids.png)
+
+To switch between ellipsoids and spheres in Blender:
+
+1. Select the object `mesh`, either in the Outliner (top right) or by clicking the spots in the 3D viewport.
+2. In the Properties Editor (bottom right), open the Modifier Properties (blue wrench icon).
+3. Expand the modifier `geometry nodes modifier`. The checkbox `Show ellipsoids` is its last input. It is checked by
+   default; uncheck it to show spheres.
+
+| `Show ellipsoids` checked | `Show ellipsoids` unchecked |
+|:---:|:---:|
+| <img src="doc/blender_show_ellipsoids_on.png" width="400px" alt="Show ellipsoids checked"/> | <img src="doc/blender_show_ellipsoids_off.png" width="400px" alt="Show ellipsoids unchecked"/> |
 
 ## Project Details
 
