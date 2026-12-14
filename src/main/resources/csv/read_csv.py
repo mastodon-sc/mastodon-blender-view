@@ -202,6 +202,10 @@ df_edges['parent_index'] = df_edges['parent_id'].astype(int).map(id_to_index)
 edges = df_edges[['parent_index','index']].to_numpy()
 vertices = df[['x', 'y', 'z']].to_numpy()
 has_ellipsoids = all(c in df.columns for c in COVARIANCE_COLUMNS)
+# the ellipsoids need the node group interface API, rotation sockets and the single-type Switch node (Blender >= 4.1)
+if has_ellipsoids and bpy.app.version < (4, 1, 0):
+    print("Mastodon: ellipsoids require Blender 4.1 or newer, spots are shown as spheres.")
+    has_ellipsoids = False
 if has_ellipsoids:
     # modify the node groups before the modifier is created, so that it picks up the new input
     enable_ellipsoids_in_node_groups()
