@@ -19,7 +19,7 @@ Please don't confuse it for the social network called Mastodon.)
 1. Install [Fiji](https://imagej.net/downloads) and [Blender](https://blender.org/download) on your computer. Make sure
    to install Blender as a "portable" installation. The plugin has been successfully tested with Blender 3.5, 3.6, 4.0,
    4.1 and 4.2. It is recommended to use the latest version of Blender. However, the plugin is not guaranteed to work
-   with future versions of Blender.
+   with future versions of Blender. Showing spots as ellipsoids (see below) requires Blender 4.1 or newer.
 2. Next step is to [activate](https://imagej.net/update-sites/following) the "Mastodon-Tomancak" update site in Fiji.
 3. In Mastodon's main menu, you will find an entry ```Plugins > Setup Blender Addon ...```, click it and follow the instructions. 
 
@@ -84,6 +84,16 @@ In Blender go to the "Mastodon 3D View" panel, and under "Synchronization Group"
 ![image](https://user-images.githubusercontent.com/24407711/203945908-b26ace3f-21b4-407e-a204-a14bb5ac04ca.png)
 
 Now the active time points and the active spot are synchronized between Blender and Mastodon.
+
+#### Advanced Visuals: spots as ellipsoids
+
+`Window > Blender Views > New Blender View (Advanced Visuals)` and `Export CSV for Blender` export the shape of the
+spots (their covariance matrix, CSV columns `cxx, cxy, cxz, cyy, cyz, czz`). With Blender 4.1 or newer, the spots are
+then shown as oriented ellipsoids instead of spheres. To switch back to spheres, uncheck `Show ellipsoids` in Blender's
+Modifier Properties. CSV files without these columns, older Blender versions and the "Linked to Mastodon" view still
+show spheres.
+
+![Spots shown as bounding spheres (left) and as Mastodon ellipsoids (right)](doc/ellipsoids.png)
 
 ## Project Details
 
