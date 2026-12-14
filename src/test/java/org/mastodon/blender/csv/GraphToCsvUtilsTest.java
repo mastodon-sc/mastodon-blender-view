@@ -77,10 +77,10 @@ public class GraphToCsvUtilsTest
 		String content = FileUtils.readFileToString( csvFile, StandardCharsets.UTF_8 );
 		String newLine = System.lineSeparator();
 		String expected =
-				"id, label, timepoint, x, y, z, radius, parent_id, \"tagset, with comma, and \"\"double quotes\"\"\", \"Number of links\""
+				"id, label, timepoint, x, y, z, radius, cxx, cxy, cxz, cyy, cyz, czz, parent_id, \"tagset, with comma, and \"\"double quotes\"\"\", \"Number of links\""
 						+ newLine
-						+ "0, \"spotA\", 0, 1.0, 2.0, 3.0, 1.0, , #AABBCC, #352A87" + newLine
-						+ "1, \"spot,B\", 1, 3.0, 3.0, 4.0, 2.0, , #112233, #352A87" + newLine;
+						+ "0, \"spotA\", 0, 1.0, 2.0, 3.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 1.0, , #AABBCC, #352A87" + newLine
+						+ "1, \"spot,B\", 1, 3.0, 3.0, 4.0, 2.0, 4.0, 0.0, 0.0, 4.0, 0.0, 4.0, , #112233, #352A87" + newLine;
 		assertEquals( expected, content );
 	}
 

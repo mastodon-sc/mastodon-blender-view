@@ -85,7 +85,7 @@ public class GraphToCsvUtils
 	private static void writeHeader( BufferedWriter writer, List< ColorFunction > colorFunctions )
 			throws IOException
 	{
-		writer.write( "id, label, timepoint, x, y, z, radius, parent_id" );
+		writer.write( "id, label, timepoint, x, y, z, radius, cxx, cxy, cxz, cyy, cyz, czz, parent_id" );
 		for ( ColorFunction colorFunction : colorFunctions )
 			writer.write( ", " + encodeString( colorFunction.toString() ) );
 		writer.newLine();
@@ -101,10 +101,25 @@ public class GraphToCsvUtils
 		writer.write( spot.getDoublePosition( 1 ) + ", " );
 		writer.write( spot.getDoublePosition( 2 ) + ", " );
 		writer.write( Math.sqrt( spot.getBoundingSphereRadiusSquared() ) + ", " );
+		writeCovariance( writer, spot );
 		writer.write( getParentId( spot, ref ) );
 		writeColors( writer, spot, colorFunctions );
 		writer.newLine();
 		writer.flush();
+	}
+
+	/**
+	 * Writes the six independent entries of the spot's 3x3 covariance
+	 * matrix (cxx, cxy, cxz, cyy, cyz, czz). The eigenvalues of this matrix
+	 * are the squared semi-axes of the spot ellipsoid, the eigenvectors are
+	 * the directions of its axes.
+	 */
+	private static void writeCovariance( BufferedWriter writer, Spot spot ) throws IOException
+	{
+		final double[][] c = new double[ 3 ][ 3 ];
+		spot.getCovariance( c );
+		writer.write( c[ 0 ][ 0 ] + ", " + c[ 0 ][ 1 ] + ", " + c[ 0 ][ 2 ] + ", "
+				+ c[ 1 ][ 1 ] + ", " + c[ 1 ][ 2 ] + ", " + c[ 2 ][ 2 ] + ", " );
 	}
 
 	private static String encodeString( String value )
