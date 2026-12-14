@@ -4,7 +4,7 @@
 * [ ] Check out the latest master branch
 * [ ] Update license information
   * [ ] Open command line and navigate to the project root directory
-    * [ ] Run "mvn license:update-file-header" and commit
+    * [ ] Run "mvn license:update-file-header" and "mvn license:update-project-license" (updates LICENSE.txt) and commit
 * [ ] Optional: Copy SNAPSHOT to Fiji with active Mastodon-Dev update site and check menus
 * [ ] Create jar file locally with mvn clean package (compile with Java 8)
     * [ ] Set version number in pom.xml to release version before creating jar file
